@@ -1,0 +1,28 @@
+---
+import BaseHead from "#/components/BaseHead.astro"
+import Footer from "#/components/Footer.astro"
+import Header from "#/components/Header.astro"
+import { SITE_DESCRIPTION, SITE_TITLE } from "#/consts"
+import "#/styles/global.css"
+
+type Props = {
+    title?: string
+    description?: string
+    className?: HTMLHtmlElement["className"]
+}
+
+const { title, description, className } = Astro.props
+---
+
+<html lang="en">
+    <head>
+        <BaseHead title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} />
+    </head>
+    <body class="w-dvw">
+        <Header />
+        <main class:list={["w-6xl mx-auto", className]}>
+            <slot />
+        </main>
+        <Footer />
+    </body>
+</html>
