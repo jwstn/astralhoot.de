@@ -1,3 +1,10 @@
+## Formatting
+
+This project uses [oxfmt](https://oxc.rs/docs/guide/usage/formatter) as its formatter.
+
+- Format all files: `pnpm format`
+- Check formatting in CI: `pnpm format:check`
+
 ## Development
 
 When starting the dev server, use background mode:
