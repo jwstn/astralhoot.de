@@ -1,8 +1,10 @@
 {
-    "$schema": "./node_modules/oxfmt/configuration_schema.json",
-    "ignorePatterns": [],
-    "useTabs": false,
-    "tabWidth": 4,
-    "semi": false,
-    "singleQuote": false
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"ignorePatterns": [],
+	"useTabs": true,
+	"tabWidth": 1,
+	"semi": false,
+	"singleQuote": false,
+	"sortTailwindcss": true,
+	"printWidth": 80
 }

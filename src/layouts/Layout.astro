@@ -1,6 +1,5 @@
 ---
 import BaseHead from "#/components/BaseHead.astro"
-import Footer from "#/components/Footer.astro"
 import Header from "#/components/Header.astro"
 import { SITE_DESCRIPTION, SITE_TITLE } from "#/consts"
 import "#/styles/global.css"
@@ -18,11 +17,10 @@ const { title, description, className } = Astro.props
     <head>
         <BaseHead title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} />
     </head>
-    <body class="w-dvw">
+    <body class="h-dvh w-dvw">
         <Header />
-        <main class:list={["w-6xl mx-auto", className]}>
+        <main class:list={["mx-auto max-w-screen-xl", className]}>
             <slot />
         </main>
-        <Footer />
     </body>
 </html>

@@ -6,26 +6,41 @@
         "dev": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
-        "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
+        "start": "PORT=8080 node --env-file-if-exists=.env ./dist/server/entry.mjs",
         "astro": "astro",
         "format": "oxfmt",
-        "format:check": "oxfmt --check"
+        "format:check": "oxfmt --check",
+        "contentful:schema": "tsx scripts/contentful/fetch-schema.ts",
+        "contentful:schema:check": "tsx scripts/contentful/fetch-schema.ts --check",
+        "contentful:codegen": "tsx scripts/contentful/generate-blocks.ts",
+        "contentful:codegen:check": "tsx scripts/contentful/generate-blocks.ts --check",
+        "contentful:check": "pnpm contentful:codegen:check && tsx scripts/contentful/validate-queries.ts"
     },
     "dependencies": {
         "@astrojs/mdx": "^8.2.0",
         "@astrojs/node": "^11.2.1",
+        "@astrojs/react": "^7.1.10",
         "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.8",
         "@fontsource-variable/geist": "^5.3.1",
         "@fontsource-variable/inter": "^5.3.2",
         "@fontsource-variable/jetbrains-mono": "^5.3.1",
         "@tailwindcss/vite": "^4.3.5",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
         "astro": "^7.5.2",
+        "class-variance-authority": "^0.7.1",
+        "contentful": "^11.12.11",
+        "effect": "^4.2.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
         "sharp": "^0.35.0",
         "tailwindcss": "^4.3.5"
     },
     "devDependencies": {
-        "oxfmt": "^0.83.0"
+        "graphql": "^17.1.0",
+        "oxfmt": "^0.83.0",
+        "tsx": "^4.23.16"
     },
     "engines": {
         "node": ">=22.23.4"

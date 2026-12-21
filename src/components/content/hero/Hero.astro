@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets"
+type Props = {
+	headline: string
+	image: {
+		url: string
+		width: number
+		height: number
+	}
+}
+
+const props = Astro.props
+---
+
+<div
+	class:list={[
+		"relative mx-auto w-full max-w-screen-xl flex-wrap justify-center",
+		"h-[calc(80svh-55px)] max-h-[161.87vw] min-h-[135vw]",
+		"sm:h-[50vw] sm:max-h-fit sm:min-h-0",
+		"2xl:h-[calc(var(--breakpoint-2xl)*0.5)] 2xl:min-h-auto",
+	]}
+>
+	<component
+		class:list={[
+			"relative size-full max-w-(--breakpoint-2xl)",
+			"flex flex-col flex-nowrap sm:flex-row sm:items-center sm:justify-between",
+			"justify-end",
+		]}
+	>
+		<div data-label="hero image" class="absolute top-0 left-0 size-full">
+			<div class="relative size-full">
+				<Image
+					src={props.image.url}
+					width={props.image.width}
+					height={props.image.height}
+					widths={[480, 800, 1200, 1600]}
+					alt="imageAlt"
+					decoding={"async"}
+					class:list={["absolute inset-0 size-full object-cover object-center"]}
+				/>
+			</div>
+		</div>
+		<div class:list={["xs:mb-0 mb-8 w-full px-5 lg:px-15", "absolute sm:w-4/5"]}>
+			<div
+				data-label="image content"
+				class:list={[
+					"hyphens-auto transition-opacity duration-100 select-none",
+					"opacity-100",
+				]}
+			>
+				<div data-label="content" class="text-white">
+					<div
+						class:list={["flex flex-wrap", "text-primary"]}
+						style="hyphenate-limit-chars: 10 3 4"
+					>
+						<h2 class:list={["order-2 w-full font-sans text-4xl"]}>
+							{props.headline}
+						</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</component>
+</div>

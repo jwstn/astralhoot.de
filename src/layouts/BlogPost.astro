@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets"
 import type { CollectionEntry } from "astro:content"
-import FormattedDate from "#/components/FormattedDate.astro"
 import Layout from "#/layouts/Layout.astro"
 
 type Props = CollectionEntry<"blog">["data"] & {
@@ -19,14 +18,7 @@ const { title, description, pubDate, updatedDate, heroImage, className } = Astro
             </div>
             <div class="prose">
                 <div class="title">
-                    <div class="date">
-                        <FormattedDate date={pubDate} />
-                        {updatedDate && (
-                            <div class="last-updated-on">
-                                Last updated on <FormattedDate date={updatedDate} />
-                            </div>
-                        )}
-                    </div>
+                    <div class="date">{updatedDate && <div class="last-updated-on"></div>}</div>
                     <h1>{title}</h1>
                     <hr />
                 </div>

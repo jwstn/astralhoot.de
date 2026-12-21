@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets"
 import { getCollection } from "astro:content"
-import FormattedDate from "../../components/FormattedDate.astro"
 import Layout from "../../layouts/Layout.astro"
 
 const posts = (await getCollection("blog")).sort(
@@ -19,9 +18,7 @@ const posts = (await getCollection("blog")).sort(
                             <Image width={720} height={360} src={post.data.heroImage} alt="" />
                         )}
                         <h4 class="title">{post.data.title}</h4>
-                        <p class="date">
-                            <FormattedDate date={post.data.pubDate} />
-                        </p>
+                        <p class="date"></p>
                     </a>
                 </li>
             ))}
