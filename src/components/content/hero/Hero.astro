@@ -1,13 +1,8 @@
 ---
 import { Image } from "astro:assets"
-type Props = {
-	headline: string
-	image: {
-		url: string
-		width: number
-		height: number
-	}
-}
+import type { Hero } from "#/components/content/hero/types"
+
+interface Props extends Hero {}
 
 const props = Astro.props
 ---
@@ -29,15 +24,17 @@ const props = Astro.props
 	>
 		<div data-label="hero image" class="absolute top-0 left-0 size-full">
 			<div class="relative size-full">
-				<Image
-					src={props.image.url}
-					width={props.image.width}
-					height={props.image.height}
-					widths={[480, 800, 1200, 1600]}
-					alt="imageAlt"
-					decoding={"async"}
-					class:list={["absolute inset-0 size-full object-cover object-center"]}
-				/>
+				{props.backgroundImage && (
+					<Image
+						src={String(props.backgroundImage.url)}
+						width={props.backgroundImage.width}
+						height={props.backgroundImage.height}
+						widths={[480, 800, 1200, 1600]}
+						alt="imageAlt"
+						decoding={"async"}
+						class:list={["absolute inset-0 size-full object-cover object-center"]}
+					/>
+				)}
 			</div>
 		</div>
 		<div class:list={["xs:mb-0 mb-8 w-full px-5 lg:px-15", "absolute sm:w-4/5"]}>

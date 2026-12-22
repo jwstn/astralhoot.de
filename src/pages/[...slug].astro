@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro"
+import * as Effect from "effect/Effect"
+import * as Page from "#/services/page"
+import { runtime } from "#/services/runtime"
+import PageComponent from "#/components/content/page/Page.astro"
+
+const { slug = "/" } = Astro.params
+
+const page = await runtime.runPromise(
+	Effect.gen(function* () {
+		const page = yield* Page.Service
+		return yield* page.run(slug)
+	}),
+)
+---
+
+<Layout>
+	<PageComponent page={page} />
+</Layout>

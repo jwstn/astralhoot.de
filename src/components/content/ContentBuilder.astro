@@ -1,0 +1,21 @@
+---
+import type { ComponentMap } from "#/components/content/component-map"
+
+interface Props {
+	blocks: ReadonlyArray<{ __typename: string; [key: string]: unknown }>
+	componentMap: ComponentMap
+}
+
+const { blocks, componentMap } = Astro.props
+
+const resolved = blocks.flatMap((block) => {
+	const Component = componentMap[block.__typename]
+	if (!Component) return []
+	const { __typename: typename, ...props } = block
+	return [{ Component, props }]
+})
+---
+
+{resolved.map(({ Component, props }) => (
+	<Component {...props} />
+))}

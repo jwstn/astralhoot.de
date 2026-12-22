@@ -1,0 +1,17 @@
+---
+import ContentBuilder from "#/components/content/ContentBuilder.astro"
+import { pageComponentMap } from "#/components/content/component-map"
+import type { Page } from "#/components/content/page/types"
+
+interface Props {
+	page: Page
+}
+
+const props = Astro.props
+
+const blocks = (props.page.contentCollection?.items ?? []).filter(
+	(item): item is NonNullable<typeof item> => item !== null,
+)
+---
+
+<ContentBuilder blocks={blocks} componentMap={pageComponentMap} />
