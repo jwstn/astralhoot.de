@@ -1,0 +1,16 @@
+---
+type Props = {} & HTMLSpanElement
+
+const { className: spanClass, ...props } = Astro.props
+---
+
+<span
+	data-slot="marker-content"
+	class:list={[
+		"*:[a]:hover:text-foreground min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:underline *:[a]:underline-offset-3",
+		spanClass,
+	]}
+	{...props}
+>
+	<slot />
+</span>

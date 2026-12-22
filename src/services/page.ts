@@ -3,8 +3,8 @@ import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import * as Contentful from "#/services/contentful"
 import { PageUnavailable } from "#/services/error"
-import { pageQuery } from "#/components/content/page/query"
-import { PageQueryResult, type Page } from "#/components/content/page/types"
+import { pageQuery } from "#/components/page/query"
+import { PageQueryResult, type Page } from "#/components/page/types"
 
 export interface Interface {
 	readonly run: (

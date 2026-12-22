@@ -1,0 +1,27 @@
+---
+import type { Media } from "#/components/media/types"
+import { useImage } from "#/components/media/useImage"
+
+type Props = Media & {
+	class?: HTMLDivElement["className"]
+	dividerMobile?: number
+	dividerDesktop?: number
+	lazyload: "lazy" | "eager"
+}
+const props = Astro.props
+
+const { mobileSrc, mobileSrcset, imageUrl, imageAlt } = useImage(props)
+---
+
+<picture>
+	{mobileSrc() && (
+		<source srcset={mobileSrcset()} media="(max-width: 639px)" type="image/jpg" />
+	)}
+
+	<img
+		src={imageUrl()}
+		alt={imageAlt()}
+		loading={props.lazyload === "lazy" ? "lazy" : "eager"}
+		class:list={props.class}
+	/>
+</picture>

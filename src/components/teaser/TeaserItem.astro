@@ -1,0 +1,28 @@
+---
+import type { Media } from "#/components/media/types"
+import MediaImage from "#/components/media/MediaImage.astro"
+import type { TeaserItem } from "#/components/teaser/types"
+
+type Props = Media & TeaserItem
+
+const props = Astro.props
+---
+
+<div class="typeset even:mt-20">
+	{props.content?.subline && <p class="mb-6">{props.content.subline}</p>}
+	{props.content?.headline && (
+		<h1 class="mt-14 mb-2">{props.content.headline}</h1>
+	)}
+	{props.content?.text && <p class="mb-6">{props.content.text}</p>}
+	<!-- TODO[jw]: add image to contentful and mapper -->
+	{props.imageDesktop && props.imageMobile && (
+		<MediaImage
+			dividerDesktop={2}
+			lazyload="lazy"
+			sys={props.sys}
+			imageMobile={props.imageMobile}
+			imageMobile={props.imageDesktop}
+			class:list={["absolute inset-0 size-full object-cover object-center"]}
+		/>
+	)}
+</div>

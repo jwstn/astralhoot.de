@@ -1,0 +1,16 @@
+---
+import TeaserItem from "#/components/teaser/TeaserItem.astro"
+
+import type { Teaser } from "#/components/teaser/types"
+import { Debug } from "astro:components"
+type Props = Teaser
+const props = Astro.props
+---
+
+<div class="grid h-full w-full grid-cols-3 gap-4">
+	{props.contentCollection?.items.map((teaserItem) => (
+		<template key={teaserItem.sys.id}>
+			<TeaserItem {...teaserItem} />
+		</template>
+	))}
+</div>

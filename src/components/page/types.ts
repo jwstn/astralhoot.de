@@ -1,7 +1,8 @@
 import * as Schema from "effect/Schema"
-import { Hero } from "#/components/content/hero/types"
+import { Hero } from "#/components/hero/types"
+import { Teaser } from "#/components/teaser/types"
 
-export const PageContentBlock = Schema.Union([Hero])
+export const PageContentBlock = Schema.Union([Hero, Teaser])
 export type PageContentBlock = Schema.Schema.Type<typeof PageContentBlock>
 
 export const Page = Schema.Struct({

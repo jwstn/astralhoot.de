@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets"
-import type { Hero } from "#/components/content/hero/types"
+import type { Hero } from "#/components/hero/types"
+import MediaImage from "../media/MediaImage.astro"
 
 interface Props extends Hero {}
 
@@ -24,14 +25,13 @@ const props = Astro.props
 	>
 		<div data-label="hero image" class="absolute top-0 left-0 size-full">
 			<div class="relative size-full">
-				{props.backgroundImage && (
-					<Image
-						src={String(props.backgroundImage.url)}
-						width={props.backgroundImage.width}
-						height={props.backgroundImage.height}
-						widths={[480, 800, 1200, 1600]}
-						alt="imageAlt"
-						decoding={"async"}
+				{props.content?.imageDesktop && props.content?.imageMobile && (
+					<MediaImage
+						dividerDesktop={2}
+						lazyload="lazy"
+						sys={props.content.sys}
+						imageMobile={props.content.imageMobile}
+						imageMobile={props.content.imageDesktop}
 						class:list={["absolute inset-0 size-full object-cover object-center"]}
 					/>
 				)}

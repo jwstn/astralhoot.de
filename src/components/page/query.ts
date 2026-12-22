@@ -20,6 +20,9 @@ export const pageQuery = graphql(/* GraphQL */ `
 						... on Hero {
 							...Hero
 						}
+						... on Teaser {
+							...Teaser
+						}
 					}
 				}
 			}

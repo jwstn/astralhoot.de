@@ -1,0 +1,12 @@
+---
+import { markerVariants } from "./variants"
+import type { VariantProps } from "class-variance-authority"
+
+type Props = HTMLDivElement & VariantProps<typeof markerVariants>
+
+const { variant, className: divClass, ...props } = Astro.props
+---
+
+<div class:list={[markerVariants({ variant, className: divClass })]} {...props}>
+	<slot />
+</div>

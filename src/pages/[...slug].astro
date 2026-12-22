@@ -3,7 +3,8 @@ import Layout from "../layouts/Layout.astro"
 import * as Effect from "effect/Effect"
 import * as Page from "#/services/page"
 import { runtime } from "#/services/runtime"
-import PageComponent from "#/components/content/page/Page.astro"
+import PageComponent from "#/components/page/Page.astro"
+import { Debug } from "astro:components"
 
 const { slug = "/" } = Astro.params
 
@@ -16,5 +17,6 @@ const page = await runtime.runPromise(
 ---
 
 <Layout>
+	<!-- <Debug page={page} /> -->
 	<PageComponent page={page} />
 </Layout>

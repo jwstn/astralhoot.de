@@ -7,12 +7,11 @@ export const heroFragment = graphql(/* GraphQL */ `
 			id
 		}
 		headline
-		backgroundImage {
-			url
-			title
-			description
-			width
-			height
+		textAlignment
+		content {
+			... on Media {
+				...Media
+			}
 		}
 	}
 `)
