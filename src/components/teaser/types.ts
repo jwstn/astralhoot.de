@@ -1,34 +1,7 @@
 import * as Schema from "effect/Schema"
 import { Content } from "#/components/content/types"
 import { Media } from "#/components/media/types"
-
-export const ContentStyle = Schema.optionalKey(
-	Schema.NullOr(
-		Schema.Literals([
-			"foreground",
-			"primary",
-			"secondary",
-			"muted",
-			"accent",
-			"destructive",
-		]),
-	),
-)
-export type ContentStyle = typeof ContentStyle.Type
-
-export const LinkStyle = Schema.optionalKey(
-	Schema.NullOr(
-		Schema.Literals([
-			"default",
-			"outline",
-			"secondary",
-			"ghost",
-			"destructive",
-			"link",
-		]),
-	),
-)
-export type LinkStyle = typeof LinkStyle.Type
+import { ContentStyle, LinkStyle } from "#/components/types"
 
 export const TeaserItem = Schema.Struct({
 	__typename: Schema.Literal("TeaserItem"),
@@ -42,7 +15,7 @@ export const TeaserItem = Schema.Struct({
 			}),
 		),
 	),
-	contentStyle: ContentStyle,
+	contentStyle: Schema.optionalKey(Schema.NullOr(ContentStyle)),
 	link: Schema.optionalKey(Schema.NullOr(Schema.String)),
 	linkStyle: LinkStyle,
 	linkText: Schema.optionalKey(Schema.NullOr(Schema.String)),

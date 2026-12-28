@@ -1,7 +1,7 @@
 import * as Schema from "effect/Schema"
 
 export const Asset = Schema.Struct({
-	__typename: Schema.optionalKey(Schema.NullOr(Schema.Literal("Asset"))),
+	__typename: Schema.Literal("Asset"),
 	sys: Schema.Struct({
 		id: Schema.optionalKey(Schema.NullOr(Schema.String)),
 	}),
@@ -14,7 +14,7 @@ export const Asset = Schema.Struct({
 export type Asset = typeof Asset.Type
 
 export const Media = Schema.Struct({
-	__typename: Schema.optionalKey(Schema.NullOr(Schema.Literal("Media"))),
+	__typename: Schema.Literal("Media"),
 	sys: Schema.Struct({
 		id: Schema.optionalKey(Schema.NullOr(Schema.String)),
 	}),

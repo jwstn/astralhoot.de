@@ -34,6 +34,7 @@ const initCarousel = (root: HTMLElement) => {
 	const options: EmblaOptionsType = {
 		loop: root.dataset.loop === "true",
 		dragFree,
+		watchDrag: (emblaApi) => emblaApi.canScrollPrev() || emblaApi.canScrollNext(),
 		slidesToScroll: "auto",
 		containScroll: "trimSnaps",
 		align: "start",

@@ -23,6 +23,9 @@ export const pageQuery = graphql(/* GraphQL */ `
 						... on Teaser {
 							...Teaser
 						}
+						... on LeftRightImageText {
+							...LeftRightImageText
+						}
 					}
 				}
 			}

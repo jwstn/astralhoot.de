@@ -16,5 +16,4 @@ export const Content = Schema.Struct({
 	),
 	disableHyphens: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
 })
-
 export type Content = typeof Content.Type

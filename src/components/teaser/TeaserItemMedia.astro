@@ -4,18 +4,12 @@ import type { Media } from "#/components/media/types"
 import TeaserCarousel from "#/components/teaser/TeaserCarousel.astro"
 import type { TeaserItemMediaProps } from "#/components/teaser/types"
 import { teaserCardItemMediaVariants } from "#/components/teaser/variants"
+import { aspectClasses } from "#/components/aspectRatios"
 
 type Props = TeaserItemMediaProps
 
 const props = Astro.props
 
-const aspectClasses: Record<string, string> = {
-	"1/1": "aspect-square!",
-	"2/1": "aspect-[2/1]!",
-	"3/4": "aspect-[3/4]!",
-	"4/3": "aspect-[4/3]!",
-	"5/4": "aspect-[5/4]!",
-}
 const aspectClass = props.mediaAspectRatio
 	? aspectClasses[props.mediaAspectRatio]
 	: undefined
