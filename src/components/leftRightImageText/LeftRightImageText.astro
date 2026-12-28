@@ -10,14 +10,11 @@ import ContentBuilder from "#/components/ContentBuilder.astro"
 
 type Props = LeftRightImageText
 const props = Astro.props
-
 const alignment = {
 	start: "justify-start",
 	center: "justify-center",
 	end: "justify-end",
 }
-
-const aspectClass = props.aspectRatio ? aspectClasses["1/1"] : undefined
 const contentItems = props.contentCollection?.items ?? []
 const blocks = contentItems.filter(
 	(item): item is NonNullable<typeof item> => item !== null,

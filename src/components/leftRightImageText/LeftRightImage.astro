@@ -1,0 +1,14 @@
+---
+import type { MediaImageProps } from "#/components/media/types"
+import MediaImage from "#/components/media/MediaImage.astro"
+
+type Props = MediaImageProps
+const props = Astro.props
+
+const aspectClass = props.aspectRatio ? aspectClasses["1/1"] : undefined
+---
+
+<MediaImage
+	class:list={["size-full object-cover", aspectClass]}
+	{...mediaEntries}
+/>
