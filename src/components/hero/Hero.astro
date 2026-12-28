@@ -44,10 +44,7 @@ const props = Astro.props
 				]}
 			>
 				<div data-label="content" class="text-white">
-					<div
-						class:list={["flex flex-wrap", "text-primary"]}
-						style="hyphenate-limit-chars: 10 3 4"
-					>
+					<div class:list={["flex flex-wrap"]} style="hyphenate-limit-chars: 10 3 4">
 						<h2 class:list={["order-2 w-full font-sans text-4xl"]}>
 							{props.headline}
 						</h2>

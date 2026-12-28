@@ -66,11 +66,8 @@ const bodyTextColorClass = props.overlay
 			</Heading>
 		</div>
 	)}
-
 	{props.text && (
-		<div class:list={["w-full max-w-17.5 text-sm", bodyTextColorClass]}>
-			{props.text}
-		</div>
+		<div class:list={["w-full text-sm", bodyTextColorClass]}>{props.text}</div>
 	)}
 
 	<slot name="contentFooter" />
