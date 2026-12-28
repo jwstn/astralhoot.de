@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "astro dev",
-		"build": "pnpm run contentful:schema pnpm run  contentful:codegen astro build",
+		"build": "pnpm run contentful:schema  && pnpm run contentful:codegen && astro build",
 		"preview": "astro preview",
 		"start": "PORT=8080 node --env-file-if-exists=.env ./dist/server/entry.mjs",
 		"astro": "astro",
