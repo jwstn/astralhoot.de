@@ -1,0 +1,31 @@
+---
+import type { Content } from "#/components/content/types"
+
+type Props = Content & {
+	class?: string
+}
+
+const props = Astro.props
+
+const alignment = props.alignment ?? "left"
+const headlineLevel = Number(props.headlineLevel ?? "2")
+const Heading = `h${headlineLevel}`
+const SublineHeading = `h${Math.min(headlineLevel + 1, 6)}`
+---
+
+<div
+	class:list={[
+		{
+			"text-center": alignment === "center",
+			"text-left": alignment === "left",
+			"text-right": alignment === "right",
+			"hyphens-auto": !props.disableHyphens,
+		},
+		props.class,
+	]}
+	style="hyphenate-limit-chars: 8 3"
+>
+	{props.headline && <Heading>{props.headline}</Heading>}
+	{props.subline && <SublineHeading>{props.subline}</SublineHeading>}
+	{props.text && <div class="typeset">{props.text}</div>}
+</div>

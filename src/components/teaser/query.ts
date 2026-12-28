@@ -6,9 +6,14 @@ export const teaserItemFragment = graphql(/* GraphQL */ `
 		sys {
 			id
 		}
-		content {
-			... on Content {
-				...Content
+		contentCollection(limit: 2) {
+			items: items {
+				... on Content {
+					...Content
+				}
+				... on Media {
+					...Media
+				}
 			}
 		}
 		contentStyle
@@ -25,7 +30,12 @@ export const teaserFragment = graphql(/* GraphQL */ `
 			id
 		}
 		title
+		headline
+		subline
 		carousel
+		size
+		scatter
+		contentStyle
 		contentCollection {
 			items: items {
 				... on TeaserItem {

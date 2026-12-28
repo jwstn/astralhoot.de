@@ -1,0 +1,12 @@
+---
+type Props = {
+	class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<div
+	data-carousel-dots
+	class:list={["flex flex-wrap justify-center", className]}
+></div>

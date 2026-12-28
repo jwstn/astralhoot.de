@@ -1,0 +1,33 @@
+---
+import type { CarouselButtonProps } from "./types"
+import { carouselPrevNextButtonVariants } from "./variants"
+
+type Props = CarouselButtonProps & {
+	class?: string
+}
+
+const { type, position = "border", class: className } = Astro.props
+const isPrev = type === "prev"
+---
+
+<button
+	type="button"
+	data-carousel-prev={isPrev ? "" : undefined}
+	data-carousel-next={isPrev ? undefined : ""}
+	aria-label={isPrev ? "Previous slide" : "Next slide"}
+	class:list={[carouselPrevNextButtonVariants({ type, position, className })]}
+>
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		class="size-5"
+		aria-hidden="true"
+	>
+		<path d={isPrev ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}></path>
+	</svg>
+</button>

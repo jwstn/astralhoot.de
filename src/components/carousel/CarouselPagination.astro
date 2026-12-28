@@ -1,0 +1,27 @@
+---
+import type { CarouselPaginationProps } from "./types"
+
+type Props = CarouselPaginationProps & {
+	class?: string
+}
+
+const {
+	class: className,
+	mobileScrollbar = true,
+	scrollbar = false,
+} = Astro.props
+---
+
+<div
+	data-carousel-pagination
+	class:list={[
+		"w-full flex-wrap justify-center",
+		{
+			"hidden sm:flex": mobileScrollbar && !scrollbar,
+			flex: !mobileScrollbar || scrollbar,
+		},
+		className,
+	]}
+>
+	<slot />
+</div>

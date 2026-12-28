@@ -1,0 +1,75 @@
+---
+import TeaserItemContent from "#/components/teaser/TeaserItemContent.astro"
+import TeaserItemMedia from "#/components/teaser/TeaserItemMedia.astro"
+import type { TeaserItemSizeProps } from "#/components/teaser/types"
+import {
+	teaserCardItemContentVariants,
+	teaserCardItemSliderVariants,
+	teaserCardItemVariants,
+} from "#/components/teaser/variants"
+
+type Props = TeaserItemSizeProps
+
+const props = Astro.props
+
+const { size, type, width, groupType, scatter, contentEntry } = props
+const mediaEntries = props.mediaEntries ?? []
+const isSlider = groupType === "slider"
+const isLinkElement = Boolean(props.link)
+const hasLinkAndLinkText = Boolean(props.link && props.linkText)
+const isOverlay = type === "full"
+
+const contentStyle = props.contentStyle ?? (isOverlay ? undefined : "primary")
+const contentColorClass =
+	isOverlay && !props.contentStyle ? "text-white" : undefined
+
+const rootClasses = [
+	teaserCardItemVariants({ size, type, width, groupType, scatter }),
+	isSlider && "min-w-0 snap-start select-none last:mr-0",
+	isSlider && teaserCardItemSliderVariants({ size, width, scatter }),
+]
+
+const contentClasses = [
+	teaserCardItemContentVariants({ size, type, groupType }),
+	contentColorClass,
+]
+	.filter(Boolean)
+	.join(" ")
+
+const Tag = isLinkElement ? "a" : "div"
+---
+
+<div id={props.sys.id} class:list={rootClasses}>
+	<Tag
+		class:list={[
+			"relative flex flex-wrap content-start p-0 hover:no-underline",
+			{ "h-full": type === "full" },
+		]}
+		href={isLinkElement ? props.link : undefined}
+	>
+		{mediaEntries.length > 0 && (
+			<TeaserItemMedia
+				images={mediaEntries}
+				mediaAspectRatio={props.mediaAspectRatio}
+				mediaFit={props.mediaFit}
+				size={size}
+				type={type}
+				width={width}
+				groupType={groupType}
+			/>
+		)}
+
+		{contentEntry?.headline && (
+			<TeaserItemContent
+				headline={contentEntry.headline}
+				headlineLevel={props.headlineLevel}
+				headlineSize="extraSmall"
+				contentStyle={contentStyle}
+				contentAlignment="center"
+				isClickable={hasLinkAndLinkText}
+				overlay={isOverlay}
+				class={contentClasses}
+			/>
+		)}
+	</Tag>
+</div>

@@ -1,0 +1,77 @@
+---
+import type { TeaserItemContentProps } from "#/components/teaser/types"
+import { teaserContentStyleVariants } from "#/components/teaser/variants"
+
+type Props = TeaserItemContentProps & {
+	class?: string
+}
+
+const props = Astro.props
+
+const headlineSize = props.headlineSize ?? "extraLarge"
+const contentAlignment = props.contentAlignment ?? "left"
+const headlineLevel = Number(props.headlineLevel ?? "2")
+const Heading = `h${headlineLevel}`
+
+const alignmentClass =
+	contentAlignment === "center"
+		? "text-center"
+		: contentAlignment === "right"
+			? "text-right"
+			: "text-left"
+
+const headingSizeClass = {
+	extraSmall: "text-center font-sans text-xs font-medium md:text-base",
+	large: "font-sans text-lg font-semibold sm:hyphens-none",
+	extraLarge: "font-sans text-xl font-semibold hyphens-auto sm:hyphens-none",
+}[headlineSize]
+
+const bodyTextColorClass = props.overlay
+	? undefined
+	: !props.contentStyle || props.contentStyle === "primary"
+		? "text-foreground"
+		: undefined
+---
+
+<div
+	class:list={[
+		{
+			"pointer-events-none": !props.isClickable,
+		},
+		props.contentStyle &&
+			teaserContentStyleVariants({ contentStyle: props.contentStyle }),
+		alignmentClass,
+		props.class,
+	]}
+	style="hyphenate-limit-chars: 8 3"
+>
+	{(props.headline || props.subline) && (
+		<div class="flex w-full items-center space-x-5">
+			<Heading
+				class:list={[
+					"w-full flex-1 leading-[1.3]! wrap-break-word",
+					headingSizeClass,
+					{
+						"mb-1.25": Boolean(props.text),
+						"mb-0": !props.text,
+					},
+				]}
+			>
+				{props.subline && (
+					<span class="mb-1 block w-full font-sans text-base leading-[1.3]! font-medium">
+						{props.subline}
+					</span>
+				)}
+				{props.headline}
+			</Heading>
+		</div>
+	)}
+
+	{props.text && (
+		<div class:list={["w-full max-w-17.5 text-sm", bodyTextColorClass]}>
+			{props.text}
+		</div>
+	)}
+
+	<slot name="contentFooter" />
+</div>

@@ -29,3 +29,5 @@ export const pageQuery = graphql(/* GraphQL */ `
 		}
 	}
 `)
+
+// TODO[JW]: fix the bug where the page does not render if hero or teaser is not included in contentCollection items

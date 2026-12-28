@@ -7,6 +7,7 @@ export const Hero = Schema.Struct({
 		id: Schema.String,
 	}),
 	headline: Schema.optionalKey(Schema.NullOr(Schema.String)),
+	textAlignment: Schema.optionalKey(Schema.NullOr(Schema.String)),
 	content: Schema.optionalKey(Schema.NullOr(Media)),
 })
 

@@ -1,0 +1,40 @@
+---
+import type { CarouselProps } from "./types"
+
+type Props = CarouselProps & {
+	class?: string
+}
+const {
+	class: className,
+	loop = false,
+	dragFree,
+	dragFreeBreakpoint = "sm",
+	prevNextButtons = true,
+	pagination = true,
+	mobileScrollbar = true,
+	scrollbar = false,
+} = Astro.props
+---
+
+<div
+	data-carousel
+	data-loop={loop ? "true" : undefined}
+	data-drag-free={
+		dragFree === undefined ? undefined : dragFree ? "true" : "false"
+	}
+	data-drag-free-breakpoint={dragFreeBreakpoint}
+	data-prev-next-buttons={prevNextButtons ? "true" : "false"}
+	data-pagination={pagination ? "true" : "false"}
+	data-mobile-scrollbar={mobileScrollbar ? "true" : "false"}
+	data-scrollbar={scrollbar ? "true" : "false"}
+	class:list={["w-full", className]}
+>
+	<slot />
+</div>
+
+<script>
+	import { initAllCarousels } from "./initCarousel"
+
+	initAllCarousels()
+	document.addEventListener("astro:page-load", initAllCarousels)
+</script>

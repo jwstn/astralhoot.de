@@ -1,0 +1,31 @@
+---
+import TeaserCarousel from "#/components/teaser/TeaserCarousel.astro"
+import { teaserCardGroupGridVariants } from "#/components/teaser/variants"
+
+type Props = {
+	type?: "slider" | "grid"
+	size?: "mini" | "small" | "medium" | "large"
+}
+
+const props = Astro.props
+const type = props.type ?? "slider"
+const size = props.size ?? "medium"
+const carouselClass =
+	size === "large"
+		? "relative size-full sm:px-[30px] md:px-[70px] xl:px-[110px]"
+		: undefined
+---
+
+{type === "grid" ? (
+	<div class={teaserCardGroupGridVariants({ size })}>
+		<slot />
+	</div>
+) : (
+	<TeaserCarousel
+		class={carouselClass}
+		dragFreeBreakpoint={size === "small" ? "md" : "sm"}
+		paginationClass={size === "medium" ? undefined : "mt-10"}
+	>
+		<slot />
+	</TeaserCarousel>
+)}
