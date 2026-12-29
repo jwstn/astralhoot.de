@@ -17,6 +17,7 @@ export const teaserItemFragment = graphql(/* GraphQL */ `
 			}
 		}
 		contentStyle
+		specialColor
 		link
 		linkStyle
 		linkText

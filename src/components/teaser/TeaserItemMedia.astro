@@ -1,4 +1,5 @@
 ---
+import CarouselItem from "#/components/carousel/CarouselItem.astro"
 import MediaImage from "#/components/media/MediaImage.astro"
 import type { Media } from "#/components/media/types"
 import TeaserCarousel from "#/components/teaser/TeaserCarousel.astro"
@@ -39,12 +40,7 @@ const dividerDesktop =
 		paginationClass="mt-4 max-sm:mt-1 sm:pt-4"
 	>
 		{images.map((image) => (
-			<div
-				class:list={[
-					"w-full min-w-0 shrink-0 select-none last:mr-0 max-sm:mb-2.5",
-					aspectClass,
-				]}
-			>
+			<CarouselItem class:list={["w-full max-sm:mb-2.5", aspectClass]}>
 				<MediaImage
 					class:list={["size-full", fitClass]}
 					alt=""
@@ -52,7 +48,7 @@ const dividerDesktop =
 					lazyload="lazy"
 					{...image}
 				/>
-			</div>
+			</CarouselItem>
 		))}
 	</TeaserCarousel>
 ) : (

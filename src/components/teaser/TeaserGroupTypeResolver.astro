@@ -23,6 +23,8 @@ const carouselClass =
 ) : (
 	<TeaserCarousel
 		class={carouselClass}
+		containerClass="px-5 sm:px-0"
+		scrollbarClass="px-5 sm:px-0"
 		dragFreeBreakpoint={size === "small" ? "md" : "sm"}
 		paginationClass={size === "medium" ? undefined : "mt-10"}
 	>

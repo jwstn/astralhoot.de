@@ -26,11 +26,14 @@ const headingSizeClass = {
 	extraLarge: "font-sans text-xl font-semibold hyphens-auto sm:hyphens-none",
 }[headlineSize]
 
-const bodyTextColorClass = props.overlay
-	? undefined
-	: !props.contentStyle || props.contentStyle === "primary"
-		? "text-foreground"
+const bodyTextColorClass =
+	!props.overlay && (!props.contentStyle || props.contentStyle === "primary")
+		? "text-black"
 		: undefined
+const customStyle = [
+	"hyphenate-limit-chars: 8 3",
+	...(props.specialColor ? [`--custom-text-color: ${props.specialColor}`] : []),
+].join("; ")
 ---
 
 <div
@@ -40,10 +43,11 @@ const bodyTextColorClass = props.overlay
 		},
 		props.contentStyle &&
 			teaserContentStyleVariants({ contentStyle: props.contentStyle }),
+		props.specialColor && "text-(--custom-text-color",
 		alignmentClass,
 		props.class,
 	]}
-	style="hyphenate-limit-chars: 8 3"
+	style={customStyle}
 >
 	{(props.headline || props.subline) && (
 		<div class="flex w-full items-center space-x-5">
@@ -54,6 +58,8 @@ const bodyTextColorClass = props.overlay
 					{
 						"mb-1.25": Boolean(props.text),
 						"mb-0": !props.text,
+						"text-primary":
+							!props.contentStyle && !props.specialColor && !props.overlay,
 					},
 				]}
 			>
@@ -67,7 +73,17 @@ const bodyTextColorClass = props.overlay
 		</div>
 	)}
 	{props.text && (
-		<div class:list={["w-full text-sm", bodyTextColorClass]}>{props.text}</div>
+		<div
+			class:list={[
+				"w-full",
+				bodyTextColorClass,
+				"prose-a:underline prose-p:text-sm prose-p:last:mb-0 prose-p:max-w-[70ex]",
+				"prose-ul:list-outside prose-ol:list-outside prose-ul:list-disc prose-ul:pl-4 prose-ul:m-0 prose-ol:list-decimal prose-ol:pl-4 prose-ol:m-0",
+				"prose-li:text-sm prose-li:pl-1.5 prose-li:ml-0 prose-li:indent-0",
+			]}
+		>
+			<p class="max-w-[70ex] text-sm last:mb-0">{props.text}</p>
+		</div>
 	)}
 
 	<slot name="contentFooter" />

@@ -1,79 +1,172 @@
 ---
+import CarouselItem from "#/components/carousel/CarouselItem.astro"
+import MediaImage from "#/components/media/MediaImage.astro"
+import type { Media } from "#/components/media/types"
 import TeaserGroupTypeResolver from "#/components/teaser/TeaserGroupTypeResolver.astro"
 import TeaserItem from "#/components/teaser/TeaserItem.astro"
 import type { Teaser } from "#/components/teaser/types"
-import { teaserContentStyleVariants } from "#/components/teaser/variants"
+import {
+	teaserCardItemSliderVariants,
+	teaserContentStyleVariants,
+} from "#/components/teaser/variants"
 
-type Props = Teaser
+type RemoveSpace = "top" | "top-mobile" | "bottom" | "left and right"
+
+type Props = Teaser & {
+	type?: "slider" | "grid"
+	text?: string | null
+	headlineLevel?: "1" | "2" | "3" | "4" | "5" | "6" | null
+	customColor?: string | null
+	backgroundColor?: string | null
+	backgroundImage?: Media | null
+	anchorId?: string | null
+	removeSpace?: RemoveSpace[] | null
+	specialClass?: string | null
+	showNumbers?: boolean | null
+}
 
 const props = Astro.props
-const type = props.carousel ? "slider" : "grid"
+const type = props.type ?? (props.carousel ? "slider" : "grid")
 const size = props.size ?? "medium"
+const scatter = props.scatter ?? false
+const removeSpace = props.removeSpace ?? []
 const items = (props.contentCollection?.items ?? []).filter(
 	(item): item is NonNullable<typeof item> => item !== null,
 )
+
+const headingLevel = Number(props.headlineLevel ?? "2")
+const Heading = `h${headingLevel}`
+
+const containerSpacingClasses = [
+	!removeSpace.includes("left and right") &&
+		"px-5 sm:px-10 md:px-12.5 lg:px-15 xl:px-25",
+	!removeSpace.includes("top") &&
+		!removeSpace.includes("top-mobile") &&
+		"pt-12.5 md:pt-15 lg:pt-17.5",
+	!removeSpace.includes("top") &&
+		removeSpace.includes("top-mobile") &&
+		"md:pt-15 lg:pt-17.5",
+	!removeSpace.includes("bottom") && "pb-12.5 md:pb-15 lg:pb-17.5",
+].filter(Boolean)
 ---
 
 <div
+	id={props.anchorId ?? undefined}
 	data-cfid={props.sys.id}
 	data-label="Teaser Card Group"
-	class="flex w-full flex-wrap justify-center"
+	class:list={[
+		"flex w-full flex-wrap justify-center",
+		{
+			relative: Boolean(props.backgroundImage),
+		},
+		props.specialClass,
+	]}
 >
+	{props.backgroundImage && (
+		<div class="absolute top-0 left-0 z-[-1] h-full w-full max-w-(--breakpoint-2xl) lg:left-1/2 lg:-translate-x-1/2 lg:transform">
+			<MediaImage
+				{...props.backgroundImage}
+				class="h-full w-full object-cover"
+				lazyload="lazy"
+			/>
+		</div>
+	)}
+
 	<div
 		class:list={[
 			"relative mx-auto my-0 flex w-full max-w-(--breakpoint-2xl) flex-wrap",
-			"px-5 pt-12.5 pb-12.5 sm:px-10 md:px-12.5 md:pt-15 md:pb-15 lg:px-15 lg:pt-17.5 lg:pb-17.5 xl:px-25",
+			containerSpacingClasses,
 			{
 				"max-sm:px-0": type === "slider",
 			},
 		]}
+		style={
+			props.backgroundColor
+				? `background-color: ${props.backgroundColor}`
+				: undefined
+		}
 	>
 		<div
 			data-identifier="teaser-card-group-content"
 			class:list={[
-				"m-0 flex w-full flex-wrap sm:w-2/3 md:order-0",
+				"m-0 flex w-full flex-wrap hyphens-auto sm:w-2/3 md:order-none",
+				"text-left",
 				{
 					"px-5 sm:px-0": type === "slider",
 				},
-				teaserContentStyleVariants({
-					contentStyle: props.contentStyle ?? "primary",
-				}),
+				!props.contentStyle && !props.customColor
+					? teaserContentStyleVariants({ contentStyle: "primary" })
+					: props.contentStyle &&
+						teaserContentStyleVariants({ contentStyle: props.contentStyle }),
+				props.customColor && "text-(--custom-text-color)",
 			]}
+			style={`hyphenate-limit-chars: 8 3${props.customColor ? `; --custom-text-color: ${props.customColor}` : ""}`}
 		>
 			{(props.headline || props.subline) && (
 				<div class="flex w-full flex-wrap items-center">
-					<h2
+					<Heading
 						class:list={[
 							"w-full flex-1 font-sans text-xl leading-[1.3]! font-semibold wrap-break-word sm:hyphens-none",
-							"mb-6.25 sm:mb-7.5 lg:mb-10",
 							{
-								"lg:mb-7.5": props.scatter && size === "medium",
-								"md:mb-5": props.scatter && size === "large",
+								"mb-6.25 sm:mb-7.5 lg:mb-10": !props.text,
+								"lg:mb-7.5": scatter && size === "medium",
+								"md:mb-5": scatter && size === "large",
 							},
 						]}
 					>
 						{props.subline && (
 							<span class="mb-[0.25em] block w-full font-sans text-base leading-[1.3]! font-medium">
-								{props.subline}
+								{props.subline}{" "}
 							</span>
 						)}
 						{props.headline}
-					</h2>
+					</Heading>
+				</div>
+			)}
+			{props.text && (
+				<div class="prose-p:text-black prose-p:text-sm prose-p:mb-0 prose-p:max-w-[70ex] mb-6.25 pt-2.5 text-sm sm:mb-7.5 md:mb-20 lg:mb-10">
+					<p class="mb-0 max-w-[70ex] text-sm text-black">{props.text}</p>
 				</div>
 			)}
 		</div>
 
 		{items.length > 0 && (
 			<TeaserGroupTypeResolver type={type} size={size}>
-				{items.map((item) => (
-					<TeaserItem
-						{...item}
-						groupType={type}
-						size={size}
-						scatter={props.scatter}
-						contentStyle={item.contentStyle ?? props.contentStyle}
-					/>
-				))}
+				{items.map((item, index) => {
+					const itemWidth =
+						(item as { width?: "single" | "double" }).width ?? "single"
+					return type === "slider" ? (
+						<CarouselItem
+							class={teaserCardItemSliderVariants({
+								size,
+								width: itemWidth,
+								scatter,
+							})}
+						>
+							<TeaserItem
+								{...item}
+								groupType={type}
+								size={size}
+								scatter={scatter}
+								showNumber={props.showNumbers ?? undefined}
+								number={index + 1}
+								contentStyle={item.contentStyle ?? props.contentStyle}
+								specialColor={item.specialColor ?? props.customColor ?? undefined}
+							/>
+						</CarouselItem>
+					) : (
+						<TeaserItem
+							{...item}
+							groupType={type}
+							size={size}
+							scatter={scatter}
+							showNumber={props.showNumbers ?? undefined}
+							number={index + 1}
+							contentStyle={item.contentStyle ?? props.contentStyle}
+							specialColor={item.specialColor ?? props.customColor ?? undefined}
+						/>
+					)
+				})}
 			</TeaserGroupTypeResolver>
 		)}
 	</div>

@@ -1,6 +1,6 @@
 ---
 import type { LinkStyle } from "#/components/teaser/types"
-import { variants as buttonVariants } from "#/components/ui/button/variants"
+import { teaserLinkButtonVariants } from "#/components/teaser/variants"
 
 type Props = {
 	linkText?: string | null
@@ -13,7 +13,7 @@ const props = Astro.props
 
 <span
 	class:list={[
-		buttonVariants({ variant: props.linkStyle ?? "outline" }),
+		teaserLinkButtonVariants({ variant: props.linkStyle ?? "outline" }),
 		"w-fit",
 		props.class,
 	]}

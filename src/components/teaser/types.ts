@@ -16,6 +16,7 @@ export const TeaserItem = Schema.Struct({
 		),
 	),
 	contentStyle: Schema.optionalKey(Schema.NullOr(ContentStyle)),
+	specialColor: Schema.optionalKey(Schema.NullOr(Schema.String)),
 	link: Schema.optionalKey(Schema.NullOr(Schema.String)),
 	linkStyle: LinkStyle,
 	linkText: Schema.optionalKey(Schema.NullOr(Schema.String)),
@@ -73,6 +74,8 @@ export const TeaserItemAdditionalProps = Schema.Struct({
 	width: Schema.optionalKey(TeaserItemWidth),
 	headlineLevel: Schema.optionalKey(TeaserItemHeadlineLevel),
 	contentAlignment: Schema.optionalKey(TeaserItemContentAlignment),
+	showNumber: Schema.optionalKey(Schema.Boolean),
+	number: Schema.optionalKey(Schema.Number),
 })
 export type TeaserItemAdditionalProps = typeof TeaserItemAdditionalProps.Type
 
@@ -108,6 +111,7 @@ export const TeaserItemContentProps = Schema.Struct({
 		Schema.NullOr(Schema.Literals(["extraSmall", "large", "extraLarge"])),
 	),
 	contentStyle: Schema.optionalKey(Schema.NullOr(ContentStyle)),
+	specialColor: Schema.optionalKey(Schema.NullOr(Schema.String)),
 	contentAlignment: Schema.optionalKey(
 		Schema.NullOr(TeaserItemContentAlignment),
 	),

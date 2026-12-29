@@ -7,10 +7,7 @@ const { class: className } = Astro.props
 ---
 
 <div data-carousel-viewport class="h-full w-auto overflow-hidden">
-	<div
-		data-carousel-container
-		class:list={["flex w-full touch-pan-y px-5 sm:px-0", className]}
-	>
+	<div data-carousel-container class:list={["flex w-full", className]}>
 		<slot />
 	</div>
 </div>

@@ -71,7 +71,7 @@ export const teaserCardItemSliderVariants = cva(
 )
 
 export const teaserCardItemVariants = cva(
-	"relative shrink-0 translate-y-0 transition-transform duration-300 ease-out hover:md:translate-y-2.5",
+	"relative translate-y-0 transition-transform duration-300 ease-out hover:md:translate-y-2.5",
 	{
 		variants: {
 			groupType: {
@@ -83,10 +83,10 @@ export const teaserCardItemVariants = cva(
 				half: "",
 			},
 			size: {
-				mini: "w-full will-change-transform",
-				small: "w-full",
+				mini: "w-full shrink-0 will-change-transform",
+				small: "w-full shrink-0",
 				medium: "",
-				large: "sm:w-full",
+				large: "shrink-0 sm:w-full",
 			},
 			width: {
 				single: "",
@@ -305,7 +305,7 @@ export const teaserCardItemMediaVariants = cva(
 )
 
 const teaserCardItemOverlayClass =
-	"absolute top-0 bottom-0 left-0 mb-0 flex flex-col justify-end px-[15px] pt-[15px] pb-[25px] lg:px-[25px] lg:pt-[25px] lg:pb-[35px]"
+	"absolute top-0 bottom-0 left-0 mb-0 flex flex-col justify-end px-[15px] pt-[15px] pb-[25px] text-white lg:px-[25px] lg:pt-[25px] lg:pb-[35px]"
 
 export const teaserCardItemContentVariants = cva(
 	"order-10 m-0 flex w-full flex-wrap hyphens-auto md:order-0",
@@ -390,6 +390,30 @@ export const teaserContentStyleVariants = cva("", {
 			muted: "text-muted",
 			accent: "text-accent",
 			destructive: "text-destructive",
+			white: "text-white",
+			black: "text-black",
+			"brand color": "text-primary",
+			"custom color": "text-[var(--custom-text-color)]",
 		},
 	},
 })
+
+export const teaserLinkButtonVariants = cva(
+	"font-sans inline-flex min-h-9 touch-manipulation items-center justify-center gap-2 rounded-full border-2 px-5 text-[0.75rem] leading-none font-medium select-none lg:min-h-[2.625rem] lg:text-[0.8125rem]",
+	{
+		variants: {
+			variant: {
+				default: "bg-primary text-primary-foreground border-primary",
+				outline: "text-primary border-primary bg-transparent",
+				secondary: "bg-secondary text-secondary-foreground border-secondary",
+				ghost: "text-primary border-transparent bg-transparent",
+				destructive: "bg-destructive border-destructive text-white",
+				link:
+					"text-primary border-transparent bg-transparent underline-offset-4 hover:underline",
+			},
+		},
+		defaultVariants: {
+			variant: "outline",
+		},
+	},
+)

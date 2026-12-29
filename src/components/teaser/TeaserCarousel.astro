@@ -1,7 +1,6 @@
 ---
 import Carousel from "#/components/carousel/Carousel.astro"
 import CarouselPagination from "#/components/carousel/CarouselPagination.astro"
-import CarouselPaginationDots from "#/components/carousel/CarouselPaginationDots.astro"
 import CarouselPrevNextButton from "#/components/carousel/CarouselPrevNextButton.astro"
 import CarouselScrollContainer from "#/components/carousel/CarouselScrollContainer.astro"
 import CarouselScrollbar from "#/components/carousel/CarouselScrollbar.astro"
@@ -10,10 +9,14 @@ import type { CarouselProps } from "#/components/carousel/types"
 
 type Props = CarouselProps & {
 	class?: string
+	containerClass?: string
+	scrollbarClass?: string
 }
 
 const {
 	class: className,
+	containerClass,
+	scrollbarClass,
 	loop = false,
 	dragFree,
 	dragFreeBreakpoint = "sm",
@@ -36,7 +39,7 @@ const {
 	{scrollbar}
 >
 	<CarouselViewport>
-		<CarouselScrollContainer>
+		<CarouselScrollContainer class={containerClass}>
 			<slot />
 		</CarouselScrollContainer>
 
@@ -49,12 +52,10 @@ const {
 	</CarouselViewport>
 
 	{pagination && (
-		<CarouselPagination {mobileScrollbar} {scrollbar} class={paginationClass}>
-			<CarouselPaginationDots />
-		</CarouselPagination>
+		<CarouselPagination {mobileScrollbar} {scrollbar} class={paginationClass} />
 	)}
 
 	{(scrollbar || mobileScrollbar) && (
-		<CarouselScrollbar {mobileScrollbar} {scrollbar} />
+		<CarouselScrollbar class={scrollbarClass} {mobileScrollbar} {scrollbar} />
 	)}
 </Carousel>

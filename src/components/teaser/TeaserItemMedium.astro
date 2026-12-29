@@ -5,7 +5,6 @@ import TeaserItemMedia from "#/components/teaser/TeaserItemMedia.astro"
 import type { TeaserItemSizeProps } from "#/components/teaser/types"
 import {
 	teaserCardItemContentVariants,
-	teaserCardItemSliderVariants,
 	teaserCardItemVariants,
 } from "#/components/teaser/variants"
 
@@ -15,22 +14,22 @@ const props = Astro.props
 
 const { size, type, width, groupType, scatter, contentEntry } = props
 const mediaEntries = props.mediaEntries ?? []
-const isSlider = groupType === "slider"
 const isLinkElement = Boolean(props.link)
 const hasLinkAndLinkText = Boolean(props.link && props.linkText)
 const showLinkButton = hasLinkAndLinkText
-const showContent = Boolean(contentEntry) || showLinkButton
 const isOverlay = type === "full"
 
 const contentStyle = props.contentStyle ?? (isOverlay ? undefined : "primary")
 const contentColorClass =
 	isOverlay && !props.contentStyle ? "text-white" : undefined
 
-const rootClasses = [
-	teaserCardItemVariants({ size, type, width, groupType, scatter }),
-	isSlider && "min-w-0 snap-start select-none last:mr-0",
-	isSlider && teaserCardItemSliderVariants({ size, width, scatter }),
-]
+const rootClasses = teaserCardItemVariants({
+	size,
+	type,
+	width,
+	groupType,
+	scatter,
+})
 
 const contentClasses = [
 	teaserCardItemContentVariants({ size, type, groupType }),
@@ -42,11 +41,19 @@ const contentClasses = [
 const Tag = isLinkElement ? "a" : "div"
 ---
 
-<div id={props.sys.id} class:list={rootClasses}>
+<div class={rootClasses}>
 	<Tag
 		class="relative flex flex-wrap content-start p-0 hover:no-underline"
 		href={isLinkElement ? props.link : undefined}
 	>
+		{props.showNumber && (
+			<span class="absolute top-4 left-4 z-10 md:top-[25px] md:left-[25px]">
+				<span class="text-primary border-primary flex h-11 w-fit min-w-11 items-center justify-center rounded-full border-2 bg-white p-2 font-semibold lg:h-14 lg:min-w-14">
+					{props.number}
+				</span>
+			</span>
+		)}
+
 		{mediaEntries.length > 0 && (
 			<TeaserItemMedia
 				images={mediaEntries}
@@ -59,28 +66,27 @@ const Tag = isLinkElement ? "a" : "div"
 			/>
 		)}
 
-		{showContent && (
-			<TeaserItemContent
-				headline={contentEntry?.headline}
-				headlineLevel={props.headlineLevel}
-				subline={contentEntry?.subline}
-				text={contentEntry?.text}
-				headlineSize="extraLarge"
-				contentStyle={contentStyle}
-				contentAlignment={props.contentAlignment}
-				isClickable={hasLinkAndLinkText}
-				overlay={isOverlay}
-				class={contentClasses}
-			>
-				{showLinkButton && (
-					<TeaserItemLinkButton
-						slot="contentFooter"
-						linkText={props.linkText}
-						linkStyle={props.linkStyle}
-						class="mt-5"
-					/>
-				)}
-			</TeaserItemContent>
-		)}
+		<TeaserItemContent
+			headline={contentEntry?.headline}
+			headlineLevel={props.headlineLevel}
+			subline={contentEntry?.subline}
+			text={contentEntry?.text}
+			headlineSize="extraLarge"
+			contentStyle={contentStyle}
+			specialColor={props.specialColor}
+			contentAlignment={props.contentAlignment}
+			isClickable={hasLinkAndLinkText}
+			overlay={isOverlay}
+			class={contentClasses}
+		>
+			{showLinkButton && (
+				<TeaserItemLinkButton
+					slot="contentFooter"
+					linkText={props.linkText}
+					linkStyle={props.linkStyle}
+					class="mt-5"
+				/>
+			)}
+		</TeaserItemContent>
 	</Tag>
 </div>

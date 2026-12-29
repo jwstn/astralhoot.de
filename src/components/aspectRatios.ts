@@ -1,5 +1,6 @@
 export const aspectClasses: Record<string, string> = {
 	"1/1": "aspect-square!",
+	"2/1": "aspect-[2/1]!",
 	"3/4": "aspect-[3/4]!",
 	"4/3": "aspect-[4/3]!",
 	"4/5": "aspect-[4/5]!",
